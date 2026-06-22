@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A highly responsive, premium Digital Clock & Stopwatch web application featuring modern glassmorphism styling, vibrant custom theme selectors, and high-precision timing mechanisms.">
+  <title>Chronos - Premium Clock & Stopwatch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-cyan">
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        CHRONOS<span>.</span>
+      </div>
+      <!-- Theme Selection -->
+      <div class="theme-picker" aria-label="Select accent theme color">
+        <button class="theme-dot dot-cyan active" data-theme="cyan" title="Cyan Theme" aria-label="Cyan Theme"></button>
+        <button class="theme-dot dot-violet" data-theme="violet" title="Violet Theme" aria-label="Violet Theme"></button>
+        <button class="theme-dot dot-emerald" data-theme="emerald" title="Emerald Theme" aria-label="Emerald Theme"></button>
+        <button class="theme-dot dot-amber" data-theme="amber" title="Amber Theme" aria-label="Amber Theme"></button>
+      </div>
+    </header>
+    <!-- Main Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button id="tab-clock" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-clock">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 10"/>
+        </svg>
+        Clock
+      </button>
+      <button id="tab-stopwatch" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-stopwatch">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 14 16"/>
+        </svg>
+        Stopwatch
+      </button>
+    </nav>
+    <!-- Content Sections -->
+    <main class="view-content">
+      <!-- 1. Digital Clock Panel -->
+      <section id="panel-clock" class="view-panel active" role="tabpanel" aria-labelledby="tab-clock">
+        <div class="clock-display">
+          <div class="time-wrapper">
+            <span id="clock-hours" class="time-numbers">12</span>
+            <span class="time-colon">:</span>
+            <span id="clock-minutes" class="time-numbers">00</span>
+            <span class="time-colon">:</span>
+            <span id="clock-seconds" class="time-numbers">00</span>
+            <span id="clock-ampm" class="ampm-badge">PM</span>
+          </div>
+          <div class="date-display">
+            <span id="clock-day" class="day-badge">Monday</span>
+            <span id="clock-date">June 22, 2026</span>
+          </div>
+          <div class="clock-controls">
+            <div class="toggle-switch">
+              <button id="btn-format-12" class="toggle-option active" aria-label="Set 12 hour format">12H</button>
+              <button id="btn-format-24" class="toggle-option" aria-label="Set 24 hour format">24H</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 2. Stopwatch Panel -->
+      <section id="panel-stopwatch" class="view-panel" role="tabpanel" aria-labelledby="tab-stopwatch">
+        <div class="stopwatch-wrapper">
+          <!-- SVG Radial Dial Indicator -->
+          <div class="radial-progress-container">
+            <svg class="svg-ring" width="220" height="220">
+              <circle class="ring-bg" cx="110" cy="110" r="100" stroke-width="6" fill="transparent"/>
+              <circle id="stopwatch-ring" class="ring-progress" cx="110" cy="110" r="100" stroke-width="6" fill="transparent"/>
+            </svg>
+            <div class="stopwatch-display">
+              <div>
+                <span id="stopwatch-time" class="stopwatch-time">00:00</span>
+                <span id="stopwatch-ms" class="stopwatch-ms">.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Control Buttons -->
+          <div class="stopwatch-controls">
+            <button id="btn-stopwatch-lap" class="btn btn-secondary" disabled aria-label="Record Lap">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+              Lap
+            </button>
+            <button id="btn-stopwatch-start" class="btn btn-primary" aria-label="Start Stopwatch">
+              <svg viewBox="0 0 24 24" id="icon-play-pause">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <span id="label-start">Start</span>
+            </button>
+            <button id="btn-stopwatch-reset" class="btn btn-secondary" disabled aria-label="Reset Stopwatch">
+              <svg viewBox="0 0 24 24">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+              </svg>
+              Reset
+            </button>
+          </div>
+          <!-- Lap History List -->
+          <div class="laps-container">
+            <ul id="laps-list" class="laps-list">
+              <!-- Lap items injected via JavaScript -->
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer>
+      Designed by Antigravity &bull; &copy; 2026
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
